@@ -1,0 +1,6 @@
+{
+  "name": "Juri Penilaian FTBI SD 2026",
+  "description": "Aplikasi Juri Penilaian Festival Tunas Bahasa Ibu (FTBI) SD 2026 Tingkat Kecamatan - Cabang Lomba Maca jeung Nulis Aksara Sunda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

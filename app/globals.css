@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Subtle decorative batik grid background */
+.batik-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px), radial-gradient(#d4af37 0.5px, #f8fafc 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  background-opacity: 0.15;
+}
+
+/* Ornate certificate border styling */
+.certificate-border {
+  border: 10px double #d4af37;
+  padding: 30px;
+  position: relative;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.certificate-border::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 2px solid #d4af37;
+  pointer-events: none;
+}
+
+/* Print Overrides */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+  }
+  
+  /* Hide all interactive app UI */
+  .no-print, 
+  nav, 
+  header, 
+  aside,
+  button,
+  .btn,
+  .toast-container,
+  footer {
+    display: none !important;
+  }
+
+  /* Make the print container occupy the whole page */
+  .print-area {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* Keep certificate border styling visible on print */
+  .certificate-border {
+    border: 8px double #c5a059 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+
+  /* Force page break after multiple certificates */
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
